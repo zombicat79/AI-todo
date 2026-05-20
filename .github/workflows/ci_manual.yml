@@ -1,9 +1,6 @@
 name: CI-MANUAL
 
-on:
-  push:
-    branches:
-      - '**'
+on: workflow_dispatch
 
 jobs:
   lint:
