@@ -6,6 +6,7 @@
   "scripts": {
     "build": "npm run test && WEBPACK_ENV=production webpack",
     "dev": "WEBPACK_ENV=development webpack serve",
+    "mock:db": "json-server --watch db/db.json --port 3001",
     "run:js": "node dist/bundle.js",
     "run:ts": "npm run build && npm run run:js",
     "test": "jest",
@@ -30,6 +31,7 @@
     "globals": "^17.6.0",
     "html-webpack-plugin": "^5.6.7",
     "jest": "^30.3.0",
+    "json-server": "^0.17.4",
     "mini-css-extract-plugin": "^2.10.2",
     "style-loader": "^4.0.0",
     "ts-jest": "^29.4.9",

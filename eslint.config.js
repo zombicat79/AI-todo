@@ -28,13 +28,15 @@ module.exports = [
     rules: {
       // Safety / correctness
       "no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
-      "no-console": "off", // keep console allowed for this small Node app
+      "no-console": "warn",
 
       // Consistency
       eqeqeq: ["error", "always"],
       curly: ["error", "all"],
       semi: ["error", "always"],
-      quotes: ["error", "double"]
+      quotes: ["error", "double"],
+      "spaced-comment": ["warn", "always"],
+      "no-underscore-dangle": "warn"
     },
   },
   ...(tsParser && tsPlugin
@@ -58,7 +60,9 @@ module.exports = [
             curly: ["error", "all"],
             semi: ["error", "always"],
             quotes: ["error", "double"],
-            "no-console": "off",
+            "spaced-comment": ["warn", "always"],
+            "no-underscore-dangle": "warn",
+            "no-console": "warn",
 
             // Prefer TS-aware unused-var detection.
             "no-unused-vars": "off",

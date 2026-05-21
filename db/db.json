@@ -1,0 +1,77 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Alice Johnson",
+      "email": "alice.johnson@example.com",
+      "role": "admin",
+      "createdAt": "2026-05-01T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Carlos Reyes",
+      "email": "carlos.reyes@example.com",
+      "role": "user",
+      "createdAt": "2026-05-05T14:30:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Mia Patel",
+      "email": "mia.patel@example.com",
+      "role": "user",
+      "createdAt": "2026-05-08T08:45:00Z"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Wireless Headphones",
+      "price": 129.99,
+      "category": "audio",
+      "stock": 34,
+      "rating": 4.6
+    },
+    {
+      "id": 2,
+      "name": "Smart Home Camera",
+      "price": 89.95,
+      "category": "smart-home",
+      "stock": 18,
+      "rating": 4.3
+    },
+    {
+      "id": 3,
+      "name": "Travel Backpack",
+      "price": 64.5,
+      "category": "accessories",
+      "stock": 51,
+      "rating": 4.8
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1,
+      "userId": 1,
+      "productId": 2,
+      "date": "2026-06-12",
+      "status": "confirmed",
+      "total": 89.95
+    },
+    {
+      "id": 2,
+      "userId": 3,
+      "productId": 1,
+      "date": "2026-06-20",
+      "status": "pending",
+      "total": 129.99
+    },
+    {
+      "id": 3,
+      "userId": 2,
+      "productId": 3,
+      "date": "2026-06-18",
+      "status": "cancelled",
+      "total": 64.5
+    }
+  ]
+}
