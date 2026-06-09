@@ -1,7 +1,7 @@
 {
-  "name": "cursor-quickstart-project",
+  "name": "quickstart-project-boilerplate",
   "version": "1.0.0",
-  "description": "tiny pet project to understand how Cursor operates",
+  "description": "boilerplate for web projects with no frameworks",
   "main": "dist/index.js",
   "scripts": {
     "build": "npm run test && WEBPACK_ENV=production webpack",
