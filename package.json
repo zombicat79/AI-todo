@@ -1,7 +1,7 @@
 {
-  "name": "quickstart-project-boilerplate",
+  "name": "ai-todo",
   "version": "1.0.0",
-  "description": "boilerplate for web projects with no frameworks",
+  "description": "simple todo app coded by piloting AI agents",
   "main": "dist/index.js",
   "scripts": {
     "build": "npm run test && WEBPACK_ENV=production webpack",
