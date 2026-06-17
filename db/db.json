@@ -77,7 +77,7 @@
   "tasks": [
     {
       "id": 1,
-      "title": "Write project proposal",
+      "title": "Make polla",
       "description": "Draft the implementation proposal for the new to-do app demo.",
       "status": "pending",
       "priority": "high",

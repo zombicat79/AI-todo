@@ -1,6 +1,6 @@
 import { appRoot } from "./../../constants";
 import { renderCreateTaskForm } from "./../../features/taskForm/taskForm";
-import { renderTaskList } from "./../../features/taskList/taskList";
+import { renderTaskDisplay } from "./taskDisplay";
 
 export function renderFrontPage(): void {
   if (!appRoot) {
@@ -36,6 +36,6 @@ export function renderFrontPage(): void {
   }
 
   if (viewButton) {
-    viewButton.addEventListener("click", renderTaskList);
+    viewButton.addEventListener("click", renderTaskDisplay);
   }
 }
