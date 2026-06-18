@@ -1,6 +1,7 @@
 import { appRoot, getTasksDisplayer } from "./../../constants";
-import { deleteTask, fetchTasks, updateTask } from "./../../services/task-service";
+import { fetchTasks, updateTask } from "./../../services/task-service";
 import { Task, TaskPriority, TaskStatus } from "./../../models/tasks";
+import { hydrateDeleteBtns, hydrateCompletionBtns, hydrateEditBtns} from "./../../events/click-events";
 import { escapeHtml } from "./../../utils/helpers";
 
 import { renderFrontPage } from "./../../pages/home/home";
@@ -12,7 +13,7 @@ function closeEditModal(): void {
   }
 }
 
-function renderEditTaskModal(task: Task): void {
+export function renderEditTaskModal(task: Task): void {
   closeEditModal();
 
   if (!appRoot) {
@@ -181,65 +182,9 @@ export async function renderTaskList(): Promise<void> {
           .join("\n");
 
         // Attach delete listeners
-        const deleteButtons = container.querySelectorAll(".delete-task-btn");
-        deleteButtons.forEach((btn) => {
-          btn.addEventListener("click", async (event) => {
-            event.preventDefault();
-            const taskId = parseInt((btn as HTMLElement).getAttribute("data-task-id") || "0", 10);
-            if (isNaN(taskId)) {
-              return;
-            }
-
-            try {
-              await deleteTask(taskId);
-              await renderTaskList();
-            } catch (err) {
-              alert("Failed to delete task: " + (err instanceof Error ? err.message : String(err)));
-            }
-          });
-        });
-
-        const completeButtons = container.querySelectorAll(".mark-complete-btn");
-        completeButtons.forEach((btn) => {
-          btn.addEventListener("click", async (event) => {
-            event.preventDefault();
-            const taskId = parseInt((btn as HTMLElement).getAttribute("data-task-id") || "0", 10);
-            if (isNaN(taskId)) {
-              return;
-            }
-
-            const task = tasks.find((item) => item.id === taskId);
-            if (!task || task.status === "completed") {
-              return;
-            }
-
-            try {
-              await updateTask({
-                ...task,
-                status: "completed",
-              });
-              await renderTaskList();
-            } catch (err) {
-              alert("Failed to complete task: " + (err instanceof Error ? err.message : String(err)));
-            }
-          });
-        });
-
-        const editButtons = container.querySelectorAll(".edit-task-btn");
-        editButtons.forEach((btn) => {
-          btn.addEventListener("click", (event) => {
-            event.preventDefault();
-            const taskId = parseInt((btn as HTMLElement).getAttribute("data-task-id") || "0", 10);
-            if (isNaN(taskId)) {
-              return;
-            }
-
-            const task = tasks.find((item) => item.id === taskId);
-            if (task) {
-              renderEditTaskModal(task);
-            }
-          });
-        });
+        hydrateDeleteBtns(container);
+        hydrateCompletionBtns(container, tasks);
+        hydrateEditBtns(container, tasks);
       }
     }
   } catch {
