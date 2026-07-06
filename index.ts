@@ -1,4 +1,4 @@
-import "bootstrap/dist/css/bootstrap.min.css";
+import "./public/styles.css";
 import { renderFrontPage } from "./src/pages/home/home";
 
 renderFrontPage();
