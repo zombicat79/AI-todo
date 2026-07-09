@@ -36,7 +36,8 @@ module.exports = [
       semi: ["error", "always"],
       quotes: ["error", "double"],
       "spaced-comment": ["warn", "always"],
-      "no-underscore-dangle": "warn"
+      "no-underscore-dangle": "warn",
+      "allow-ternary": true
     },
   },
   ...(tsParser && tsPlugin
@@ -63,6 +64,7 @@ module.exports = [
             "spaced-comment": ["warn", "always"],
             "no-underscore-dangle": "warn",
             "no-console": "warn",
+            "allow-ternary": true,
 
             // Prefer TS-aware unused-var detection.
             "no-unused-vars": "off",
