@@ -3,7 +3,7 @@ import { createTask, NewTask } from "./../../services/task-service";
 import { TaskStatus, TaskPriority } from "./../../models/tasks";
 
 import { renderFrontPage } from "./../../pages/home/home";
-import { renderTaskList } from "./../taskList/taskList";
+// import { renderTaskList } from "./../taskList/taskList";
 
 export async function renderCreateTaskForm(): Promise<void> {
   if (!appRoot) {
@@ -92,7 +92,7 @@ export async function renderCreateTaskForm(): Promise<void> {
 
       try {
         await createTask(payload);
-        await renderTaskList();
+        renderFrontPage();
       } catch (err) {
         // minimal error handling per instructions
         // show error to user
