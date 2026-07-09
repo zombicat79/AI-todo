@@ -20,7 +20,7 @@ const columnConfigs: ColumnConfig[] = [
 
 function renderTaskCard(task: Task): string {
 	return `
-		<div class="border rounded p-3 mb-3 bg-white shadow-sm task-grid-item" draggable="true" data-task-id="${task.id}">
+		<div class="border rounded p-3 mb-3 bg-white shadow-sm task-grid-item ${task.status === 'completed' ? 'task-completed' : ''}" draggable="true" data-task-id="${task.id}">
 			<h3 class="h6 mb-1">${escapeHtml(task.title)}</h3>
 			<p class="small text-secondary mb-0">${escapeHtml(task.description)}</p>
 			<div class="d-flex mt-2 gap-2 align-items-center">
@@ -71,7 +71,7 @@ export async function renderTaskGrid(): Promise<void> {
 	} else {
 		tasksDisplayer.innerHTML = `
 			<div class="row justify-content-center">
-				<div class="col-12">
+				<div class="col-12 col-lg-10">
 					<div id="task-grid-container" class="row g-3"></div>
 					<div class="mt-4">
 						<button id="task-grid-back-button" class="btn btn-outline-secondary">Back to front page</button>

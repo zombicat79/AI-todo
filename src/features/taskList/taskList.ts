@@ -160,7 +160,7 @@ export async function renderTaskList(): Promise<void> {
         container.innerHTML = tasks
           .map(
             (t) => `
-            <div class="card mb-3" id="task-${t.id}">
+            <div class="card mb-3 ${t.status === 'completed' ? 'task-completed' : ''}" id="task-${t.id}">
               <div class="card-body">
                 <div class="d-flex justify-content-between align-items-start mb-2">
                   <div class="flex-grow-1">

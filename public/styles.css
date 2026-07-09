@@ -553,6 +553,23 @@ textarea {
   opacity: 0.5;
 }
 
+/* Ensure grid mode doesn't visually overlap the display mode buttons
+   due to the negative gutter margins on .row. Adds a small top gap
+   matching the list view spacing. */
+#task-grid-container {
+  margin-top: var(--space-sm);
+}
+
+/* Completed task indicator */
+.task-completed {
+  background: rgba(76, 175, 80, 0.10) !important;
+  border-color: rgba(76, 175, 80, 0.25) !important;
+}
+
+.task-completed .card-header {
+  background: rgba(76, 175, 80, 0.06) !important;
+}
+
 @media (max-width: 767px) {
   .row {
     margin: 0;

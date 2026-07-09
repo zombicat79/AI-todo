@@ -216,7 +216,7 @@ export async function renderTaskCalendar(): Promise<void> {
 												: dayTasks
 													.map(
 														(task) => `
-															<div class="border rounded p-2 mb-2 bg-white">
+															<div class="border rounded p-2 mb-2 ${task.status === 'completed' ? 'task-completed' : 'bg-white'}">
 																<div class="fw-semibold small mb-1">${escapeHtml(task.title)}</div>
 																<div class="text-secondary small">${escapeHtml(task.status)}</div>
 															</div>
