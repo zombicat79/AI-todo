@@ -105,38 +105,20 @@
     {
       "title": "Flush the toilet",
       "description": "I must flush the toilet so pee goes away",
-      "status": "pending",
+      "status": "in-progress",
       "priority": "low",
       "dueDate": "2026-06-15",
       "createdAt": "2026-07-09T12:28:20.576Z",
       "id": 4
     },
     {
-      "id": 5,
-      "title": "Shop groceries",
-      "description": "Go to the supermarket and buy stuff",
+      "title": "Multitask",
+      "description": "Stack multiple tasks on top of each other",
       "status": "pending",
       "priority": "low",
-      "dueDate": "2026-07-15",
-      "createdAt": "2026-07-09T12:28:43.384Z"
-    },
-    {
-      "title": "Yey",
-      "description": "MAloy",
-      "status": "pending",
-      "priority": "low",
-      "dueDate": "2026-07-24",
-      "createdAt": "2026-07-09T12:33:33.049Z",
+      "dueDate": "2026-06-15",
+      "createdAt": "2026-07-10T10:38:38.938Z",
       "id": 6
-    },
-    {
-      "title": "Pajote",
-      "description": "Make pajote",
-      "status": "completed",
-      "priority": "low",
-      "dueDate": "2026-07-27",
-      "createdAt": "2026-07-09T12:41:52.649Z",
-      "id": 7
     }
   ]
 }

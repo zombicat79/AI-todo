@@ -4,7 +4,7 @@ import { Task } from "./../../models/tasks";
 import { escapeHtml } from "./../../utils/helpers";
 
 import { renderFrontPage } from "./../../pages/home/home";
-import { renderEditTaskModal } from "./../../features/taskList/taskList";
+import { renderEditTaskModal } from "./../../features/taskEdit/taskEditModal";
 
 function closeTaskViewModal(): void {
 	const modalRoot = document.getElementById("task-view-modal-root");
@@ -23,15 +23,17 @@ function renderTaskViewModal(task: Task, onTaskUpdated: () => Promise<void>): vo
 	const modalRoot = document.createElement("div");
 	modalRoot.id = "task-view-modal-root";
 	modalRoot.innerHTML = `
-		<div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true" style="background: rgba(0, 0, 0, 0.5);">
+		<div id="task-modal-backdrop" class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true" style="background: rgba(0, 0, 0, 0.5);">
 			<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
 				<div class="modal-content shadow">
-					<div class="modal-header">
+					<div class="modal-header d-flex flex-wrap gap-2 justify-content-between">
 						<div>
 							<h2 class="h5 mb-0">${escapeHtml(task.title)}</h2>
 							<p class="text-muted mb-0 small">Task Details</p>
 						</div>
-						<button type="button" class="btn-close" id="task-view-close-button" aria-label="Close"></button>
+						<div class="btn-close" id="task-view-close-button" role="button" aria-label="Close">
+							<p class="bold-text">X</p>
+						</div>
 					</div>
 					<div class="modal-body">
 						<div class="mb-3">
@@ -68,9 +70,10 @@ function renderTaskViewModal(task: Task, onTaskUpdated: () => Promise<void>): vo
 		</div>
 	`;
 
-	appRoot.appendChild(modalRoot);
+	document.body.appendChild(modalRoot);
 
 	// Close button handlers
+	const backdrop = document.getElementById("task-modal-backdrop");
 	const closeBtn = document.getElementById("task-view-close-button");
 	const closeBtnFooter = document.getElementById("task-view-close-btn-footer");
 	if (closeBtn) {
@@ -81,12 +84,20 @@ function renderTaskViewModal(task: Task, onTaskUpdated: () => Promise<void>): vo
 	}
 
 	// Backdrop click handler
-	const modal = modalRoot.querySelector(".modal");
+	/*const modal = modalRoot.querySelector(".modal");
 	if (modal) {
 		modalRoot.addEventListener("click", (event) => {
 			if (event.target === modalRoot) {
 				closeTaskViewModal();
 			}
+		});
+	} */
+
+	if (backdrop) {
+		backdrop.addEventListener("click", (event) => {
+		if (event.target === backdrop) {
+			closeTaskViewModal();
+		}
 		});
 	}
 
@@ -96,7 +107,7 @@ function renderTaskViewModal(task: Task, onTaskUpdated: () => Promise<void>): vo
 		editBtn.addEventListener("click", (event) => {
 			event.preventDefault();
 			closeTaskViewModal();
-			renderEditTaskModal(task);
+			renderEditTaskModal(task, renderTaskCalendar);
 		});
 	}
 
@@ -279,26 +290,22 @@ export async function renderTaskCalendar(): Promise<void> {
 		tasksDisplayer.innerHTML = `
 			<div class="row justify-content-center">
 				<div class="col-12">
-					<div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
-						<div>
-							<h2 class="h4 mb-1">Task Calendar</h2>
-							<p id="task-calendar-label" class="text-muted mb-0">Tasks organized by due date for ${escapeHtml(getMonthLabel(selectedDate))}</p>
-						</div>
-						<div class="d-flex flex-wrap gap-2 align-items-center">
-							<button id="task-calendar-prev-month-button" class="btn btn-outline-secondary btn-sm">Previous</button>
-							<button id="task-calendar-next-month-button" class="btn btn-outline-secondary btn-sm">Next</button>
-							<button id="task-calendar-back-button" class="btn btn-outline-secondary btn-sm">Back</button>
-						</div>
-					</div>
 					<div class="card shadow-sm mb-2">
-						<div class="card-body d-flex flex-wrap gap-2 align-items-end">
-							<div>
-								<label for="task-calendar-month-select" class="form-label mb-1" style="font-size: 0.9rem;">Month</label>
-								<select id="task-calendar-month-select" class="form-select" style="font-size: 0.85rem;"></select>
+						<div class="card-body d-flex flex-wrap gap-2 justify-content-between">
+							<div class="d-flex flex-wrap gap-2 justify-content-start">
+								<div>
+									<label for="task-calendar-month-select" class="form-label mb-1" style="font-size: 0.9rem;">Month</label>
+									<select id="task-calendar-month-select" class="form-select" style="font-size: 0.85rem;"></select>
+								</div>
+								<div>
+									<label for="task-calendar-year-select" class="form-label mb-1" style="font-size: 0.9rem;">Year</label>
+									<select id="task-calendar-year-select" class="form-select" style="font-size: 0.85rem;"></select>
+								</div>
 							</div>
-							<div>
-								<label for="task-calendar-year-select" class="form-label mb-1" style="font-size: 0.9rem;">Year</label>
-								<select id="task-calendar-year-select" class="form-select" style="font-size: 0.85rem;"></select>
+							<div class="d-flex flex-wrap gap-2 align-items-center">
+								<button id="task-calendar-prev-month-button" class="btn btn-outline-secondary btn-sm">Previous</button>
+								<button id="task-calendar-next-month-button" class="btn btn-outline-secondary btn-sm">Next</button>
+								<button id="task-calendar-back-button" class="btn btn-outline-secondary btn-sm">Back</button>
 							</div>
 						</div>
 					</div>
@@ -357,7 +364,7 @@ export async function renderTaskCalendar(): Promise<void> {
 						const hasTasksClass = dayTasks.length > 0 ? "has-tasks" : "";
 
 						return `
-							<div class="calendar-day-cell">
+							<div class="calendar-day-cell ${isCurrentMonth ? '' : 'out-of-bounds'}">
 								<div class="calendar-day-header ${isToday ? 'today' : ''} ${hasTasksClass}">
 									<span class="day-number">${date.getDate()}</span>
 									<small class="day-name">${escapeHtml(date.toLocaleDateString("en-US", { weekday: "short" }))}</small>
@@ -394,7 +401,7 @@ export async function renderTaskCalendar(): Promise<void> {
 					const updatedTasks = await fetchTasks();
 					const updatedTasksByDueDate = groupTasksByDueDate(updatedTasks);
 					Object.assign(tasksByDueDate, updatedTasksByDueDate);
-					renderCalendar();
+					renderTaskCalendar();
 				};
 
 				// Attach event listeners for task items (click to view full details)
@@ -427,7 +434,7 @@ export async function renderTaskCalendar(): Promise<void> {
 
 						const task = tasks.find((item) => item.id === taskId);
 						if (task) {
-							renderEditTaskModal(task);
+							renderEditTaskModal(task, renderTaskCalendar);
 						}
 					});
 				});

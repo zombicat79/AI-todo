@@ -79,6 +79,14 @@ textarea {
   color: var(--vscode-muted);
 }
 
+.bold-text {
+  font-weight: 700;
+}
+
+.extrabold-text {
+  font-weight: 900;
+}
+
 .mb-4 {
   margin-bottom: var(--space-xl) !important;
 }
@@ -109,6 +117,10 @@ textarea {
 
 .flex-grow-1 {
   flex-grow: 1 !important;
+}
+
+.justify-content-start {
+  justify-content: flex-start !important;
 }
 
 .justify-content-between {
@@ -459,16 +471,10 @@ textarea {
   cursor: pointer;
 }
 
-.btn-close::before,
-.btn-close::after {
-  content: "";
-  position: absolute;
-  inset: 0.4rem;
-  border-top: 2px solid var(--vscode-text);
-}
-
-.btn-close::after {
-  transform: rotate(90deg);
+.edit-task-modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
 }
 
 .modal {
@@ -483,7 +489,14 @@ textarea {
 }
 
 .modal-dialog {
+  position: relative;
   width: min(100%, 760px);
+  margin: auto;
+}
+
+.modal-dialog-centered {
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .modal-content {
@@ -507,6 +520,10 @@ textarea {
 .modal-footer {
   border-top: 1px solid var(--vscode-border);
   padding-top: var(--space-lg);
+}
+
+#tasks-displayer .row:not(#task-grid-container) {
+  width: 80%;
 }
 
 .task-view-mode-group button {
@@ -597,8 +614,8 @@ textarea {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 3px;
-  width: 60vw;
   margin: 0 auto;
+  width: 80vw;
 }
 
 #task-calendar-grid .calendar-day-cell {
@@ -609,6 +626,11 @@ textarea {
   border-radius: 4px;
   background: var(--vscode-surface);
   overflow: hidden;
+}
+
+#task-calendar-grid .calendar-day-cell.out-of-bounds {
+  opacity: 0.4;
+  pointer-events: none;
 }
 
 #task-calendar-grid .calendar-day-header {

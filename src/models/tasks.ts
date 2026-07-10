@@ -11,3 +11,5 @@ export interface Task {
   dueDate: string;
   createdAt: string;
 }
+
+export type RenderFunction = () => Promise<void>;
