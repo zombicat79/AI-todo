@@ -119,6 +119,33 @@
       "dueDate": "2026-06-15",
       "createdAt": "2026-07-10T10:38:38.938Z",
       "id": 6
+    },
+    {
+      "title": "Walk the dog",
+      "description": "Take the dog out",
+      "status": "pending",
+      "priority": "low",
+      "dueDate": "2026-07-17",
+      "createdAt": "2026-07-13T10:46:47.444Z",
+      "id": 7
+    },
+    {
+      "title": "Homework",
+      "description": "Do my Russian homework",
+      "status": "pending",
+      "priority": "high",
+      "dueDate": "2026-07-30",
+      "createdAt": "2026-07-13T12:39:14.364Z",
+      "id": 8
+    },
+    {
+      "title": "Make cake",
+      "description": "Build a gorgeous birthday cake for Anselmo",
+      "status": "pending",
+      "priority": "high",
+      "dueDate": "2026-07-20",
+      "createdAt": "2026-07-13T12:41:09.736Z",
+      "id": 9
     }
   ]
 }

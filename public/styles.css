@@ -644,6 +644,9 @@ textarea {
   align-items: center;
   min-height: 24px;
 }
+#task-calendar-grid .calendar-day-header:hover {
+  cursor: text;
+}
 
 #task-calendar-grid .calendar-day-header.today {
   background: var(--vscode-accent);
@@ -678,6 +681,9 @@ textarea {
   justify-content: center;
   align-items: center;
   text-align: center;
+}
+#task-calendar-grid .calendar-day-body.empty:hover {
+  cursor: text;
 }
 
 #task-calendar-grid .calendar-day-body.other-month {

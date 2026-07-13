@@ -10,7 +10,7 @@ function closeEditModal(): void {
   }
 }
 
-export function renderEditTaskModal(task: Task, renderTaskView: RenderFunction): void {
+export function renderEditTaskModal(task: Task, onSuccessView: RenderFunction): void {
   closeEditModal();
 
   if (!appRoot) {
@@ -130,7 +130,7 @@ export function renderEditTaskModal(task: Task, renderTaskView: RenderFunction):
       try {
         await updateTask(updatedTask);
         closeEditModal();
-        await renderTaskView();
+        await onSuccessView();
       } catch (err) {
         alert("Failed to update task: " + (err instanceof Error ? err.message : String(err)));
       }

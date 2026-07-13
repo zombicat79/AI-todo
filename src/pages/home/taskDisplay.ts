@@ -13,7 +13,7 @@ function setActiveModeButton(activeButtonId: string): void {
   });
 }
 
-export function renderTaskDisplay(): void {
+export function renderTaskDisplay(asDefault: boolean): void {
   if (!appRoot) {
     throw new Error("App root not found");
   }
@@ -70,5 +70,7 @@ export function renderTaskDisplay(): void {
     });
   }
 
-  void renderTaskList();
+  if (asDefault) {
+    void renderTaskList();
+  }
 }

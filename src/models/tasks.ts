@@ -12,4 +12,12 @@ export interface Task {
   createdAt: string;
 }
 
-export type RenderFunction = () => Promise<void>;
+export interface TaskPreload {
+  title?: string;
+  description?: string;
+  status?: TaskStatus;
+  priority?: TaskPriority;
+  dueDate?: string;
+}
+
+export type RenderFunction = () => Promise<void> | void;

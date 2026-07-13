@@ -5,6 +5,7 @@ import { escapeHtml } from "./../../utils/helpers";
 
 import { renderFrontPage } from "./../../pages/home/home";
 import { renderEditTaskModal } from "./../../features/taskEdit/taskEditModal";
+import { renderCreateTaskForm } from "./../taskForm/taskForm";
 
 function closeTaskViewModal(): void {
 	const modalRoot = document.getElementById("task-view-modal-root");
@@ -364,7 +365,7 @@ export async function renderTaskCalendar(): Promise<void> {
 						const hasTasksClass = dayTasks.length > 0 ? "has-tasks" : "";
 
 						return `
-							<div class="calendar-day-cell ${isCurrentMonth ? '' : 'out-of-bounds'}">
+							<div class="calendar-day-cell ${isCurrentMonth ? '' : 'out-of-bounds'}" data-calendar-date="${dateKey}">
 								<div class="calendar-day-header ${isToday ? 'today' : ''} ${hasTasksClass}">
 									<span class="day-number">${date.getDate()}</span>
 									<small class="day-name">${escapeHtml(date.toLocaleDateString("en-US", { weekday: "short" }))}</small>
@@ -420,6 +421,42 @@ export async function renderTaskCalendar(): Promise<void> {
 						if (task) {
 							renderTaskViewModal(task, onTaskUpdated);
 						}
+					});
+				});
+
+				// Open the task creation form when the day header is clicked.
+				const dayHeaders = container.querySelectorAll(".calendar-day-header");
+				dayHeaders.forEach((header) => {
+					const wrapperCell = header.closest(".calendar-day-cell");
+					let cellDate: string;
+					if (wrapperCell) {
+						cellDate = wrapperCell.getAttribute("data-calendar-date") as string;
+					}
+
+					header.addEventListener("click", (event) => {
+						event.preventDefault();
+						event.stopPropagation();
+						void renderCreateTaskForm(renderTaskCalendar, { dueDate: cellDate });
+					});
+				});
+
+				// Open the task creation form when clicking anywhere inside an empty day cell.
+				const emptyDayCells = container.querySelectorAll(".calendar-day-cell");
+				emptyDayCells.forEach((cell) => {
+					const cellDate = cell.getAttribute("data-calendar-date") as string;
+					const hasTaskItems = cell.querySelector(".calendar-task-item") !== null;
+					if (hasTaskItems) {
+						return;
+					}
+
+					cell.addEventListener("click", (event) => {
+						if ((event.target as HTMLElement).closest(".calendar-day-header")) {
+							return;
+						}
+
+						event.preventDefault();
+						event.stopPropagation();
+						void renderCreateTaskForm(renderTaskCalendar, { dueDate: cellDate });
 					});
 				});
 
