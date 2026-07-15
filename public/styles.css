@@ -540,6 +540,14 @@ textarea {
   border-bottom-right-radius: var(--radius);
 }
 
+#task-calendar-month-select option:disabled {
+  color: var(--vscode-border);
+}
+
+#task-calendar-month-select option:disabled:hover {
+  cursor: not-allowed;
+}
+
 .task-grid-item {
   border: 1px solid var(--vscode-border);
   border-radius: 8px;
@@ -605,9 +613,38 @@ textarea {
 
 /* Compressed calendar styles */
 .task-calendar-container {
+  position: relative;
   display: flex;
   justify-content: center;
   width: 100%;
+}
+
+.task-calendar-container.calendar-drag-left-edge::before,
+.task-calendar-container.calendar-drag-right-edge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+.task-calendar-container.calendar-drag-left-edge::before {
+  left: 0;
+  background: rgba(13, 110, 253, 0.15);
+  border-left: 3px solid rgba(13, 110, 253, 0.8);
+}
+
+.task-calendar-container.calendar-drag-right-edge::before {
+  right: 0;
+  background: rgba(13, 110, 253, 0.15);
+  border-right: 3px solid rgba(13, 110, 253, 0.8);
+}
+
+.task-calendar-container.calendar-drag-left-edge.disallowed-move::before {
+  background: rgba(253, 65, 13, 0.15);
+  border-left: 3px solid red;
 }
 
 #task-calendar-grid {
@@ -739,6 +776,10 @@ textarea {
 
 #task-calendar-grid .calendar-task-item.task-progress:hover {
   background: rgba(255, 193, 7, 0.18);
+}
+
+#task-calendar-grid .calendar-task-item.dragging {
+  opacity: 0.4;
 }
 
 #task-calendar-grid .calendar-task-info {

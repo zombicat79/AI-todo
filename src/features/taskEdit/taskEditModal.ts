@@ -130,7 +130,7 @@ export function renderEditTaskModal(task: Task, onSuccessView: RenderFunction): 
       try {
         await updateTask(updatedTask);
         closeEditModal();
-        await onSuccessView();
+        await onSuccessView(updatedTask.dueDate);
       } catch (err) {
         alert("Failed to update task: " + (err instanceof Error ? err.message : String(err)));
       }

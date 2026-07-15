@@ -7,6 +7,8 @@ import { renderFrontPage } from "./../../pages/home/home";
 import { renderEditTaskModal } from "./../../features/taskEdit/taskEditModal";
 import { renderCreateTaskForm } from "./../taskForm/taskForm";
 
+let documentDragOverHandler: ((event: DragEvent) => void) | null = null;
+
 function closeTaskViewModal(): void {
 	const modalRoot = document.getElementById("task-view-modal-root");
 	if (modalRoot) {
@@ -268,7 +270,7 @@ function shiftMonth(date: Date, deltaMonths: number, earliestDate: Date | null):
 	return clampSelectedDate(new Date(date.getFullYear(), date.getMonth() + deltaMonths, 1), earliestDate);
 }
 
-export async function renderTaskCalendar(): Promise<void> {
+export async function renderTaskCalendar(redirectToDate?: string): Promise<void> {
 	if (!appRoot) {
 		throw new Error("App root not found");
 	}
@@ -287,6 +289,16 @@ export async function renderTaskCalendar(): Promise<void> {
 		let selectedDate = new Date();
 		selectedDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
 		selectedDate.setHours(0, 0, 0, 0);
+
+		if (redirectToDate) {
+			const candidateDate = new Date(redirectToDate);
+			if (!isNaN(candidateDate.getTime())) {
+				selectedDate = clampSelectedDate(
+					new Date(candidateDate.getFullYear(), candidateDate.getMonth(), 1),
+					earliestDate
+				);
+			}
+		}
 
 		tasksDisplayer.innerHTML = `
 			<div class="row justify-content-center">
@@ -310,7 +322,7 @@ export async function renderTaskCalendar(): Promise<void> {
 							</div>
 						</div>
 					</div>
-					<div class="task-calendar-container">
+					<div id="task-calendar-container" class="task-calendar-container">
 						<div id="task-calendar-grid"></div>
 					</div>
 				</div>
@@ -318,8 +330,86 @@ export async function renderTaskCalendar(): Promise<void> {
 		`;
 
 		const container = document.getElementById("task-calendar-grid");
+		const calendarContainer = document.getElementById("task-calendar-container");
 		const monthLabelElement = document.getElementById("task-calendar-label");
 		const monthSelect = document.getElementById("task-calendar-month-select") as HTMLSelectElement | null;
+
+		let activeDragTaskId: number | null = null;
+		let monthShiftTimer: number | null = null;
+
+		const scheduleMonthShift = (deltaMonths: number): void => {
+			if (monthShiftTimer !== null) {
+				return;
+			}
+
+			if (monthSelect?.value === "5" && (selectedDate.getMonth() === earliestDate?.getMonth())) {
+				calendarContainer?.classList.add("disallowed-move");
+			} else {
+				calendarContainer?.classList.remove("disallowed-move");
+			}
+
+			monthShiftTimer = window.setTimeout(() => {
+				monthShiftTimer = null;
+				selectedDate = shiftMonth(selectedDate, deltaMonths, earliestDate);
+				renderCalendar();
+			}, 500);
+		};
+
+		const cancelMonthShift = (): void => {
+			if (monthShiftTimer !== null) {
+				window.clearTimeout(monthShiftTimer);
+				monthShiftTimer = null;
+			}
+		};
+
+		const updateCalendarHighlight = (containerElement: HTMLElement | null, left: boolean, right: boolean): void => {
+			if (!containerElement) {
+				return;
+			}
+
+			containerElement.classList.toggle("calendar-drag-left-edge", left);
+			containerElement.classList.toggle("calendar-drag-right-edge", right);
+		};
+
+		const clearCalendarHighlight = (): void => {
+			if (calendarContainer) {
+				calendarContainer.classList.remove("calendar-drag-left-edge", "calendar-drag-right-edge");
+			}
+		};
+
+		const updateDocumentDragHandler = (containerElement: HTMLElement | null): void => {
+			if (documentDragOverHandler) {
+				document.removeEventListener("dragover", documentDragOverHandler);
+				documentDragOverHandler = null;
+			}
+
+			if (containerElement) {
+				documentDragOverHandler = (event: DragEvent) => {
+					event.preventDefault();
+					if (activeDragTaskId !== null) {
+						const rect = containerElement.getBoundingClientRect();
+						const isLeftEdge = event.clientX < rect.left + 24;
+						const isRightEdge = event.clientX > rect.right - 24;
+
+						if (isLeftEdge) {
+							scheduleMonthShift(-1);
+							updateCalendarHighlight(containerElement, true, false);
+						} else if (isRightEdge) {
+							scheduleMonthShift(1);
+							updateCalendarHighlight(containerElement, false, true);
+						} else {
+							cancelMonthShift();
+							updateCalendarHighlight(containerElement, false, false);
+						}
+					} else {
+						updateCalendarHighlight(containerElement, false, false);
+					}
+				};
+				document.addEventListener("dragover", documentDragOverHandler);
+			}
+		};
+
+		updateDocumentDragHandler(calendarContainer);
 		const yearSelect = document.getElementById("task-calendar-year-select") as HTMLSelectElement | null;
 		const prevMonthButton = document.getElementById("task-calendar-prev-month-button");
 		const nextMonthButton = document.getElementById("task-calendar-next-month-button");
@@ -377,7 +467,7 @@ export async function renderTaskCalendar(): Promise<void> {
 											: dayTasks
 													.map(
 														(task) => `
-															<div class="calendar-task-item ${task.status === 'completed' ? 'task-completed' : ''} ${task.status === 'in-progress' ? 'task-progress' : ''}" data-task-id="${task.id}">
+															<div class="calendar-task-item ${task.status === 'completed' ? 'task-completed' : ''} ${task.status === 'in-progress' ? 'task-progress' : ''}" draggable="true" data-task-id="${task.id}" data-due-date="${dateKey}">
 																<div class="calendar-task-info">
 																	<small class="calendar-task-title">${escapeHtml(task.title)}</small>
 																	<small class="calendar-task-status">${escapeHtml(task.status)}</small>
@@ -398,16 +488,33 @@ export async function renderTaskCalendar(): Promise<void> {
 					.join("");
 
 				// Callback for when tasks are updated
-				const onTaskUpdated = async (): Promise<void> => {
+				const onTaskUpdated = async (redirectToDate?: string): Promise<void> => {
 					const updatedTasks = await fetchTasks();
 					const updatedTasksByDueDate = groupTasksByDueDate(updatedTasks);
 					Object.assign(tasksByDueDate, updatedTasksByDueDate);
-					renderTaskCalendar();
+					renderTaskCalendar(redirectToDate);
 				};
 
-				// Attach event listeners for task items (click to view full details)
-				const taskItems = container.querySelectorAll(".calendar-task-item");
+				// Attach event listeners for task items (click to view full details) and drag behavior.
+				const taskItems = container.querySelectorAll<HTMLDivElement>(".calendar-task-item");
 				taskItems.forEach((item) => {
+					item.addEventListener("dragstart", (event: DragEvent) => {
+						const taskId = parseInt(item.getAttribute("data-task-id") || "0", 10);
+						if (!isNaN(taskId) && event.dataTransfer) {
+							activeDragTaskId = taskId;
+							event.dataTransfer.effectAllowed = "move";
+							event.dataTransfer.setData("text/plain", String(taskId));
+							item.classList.add("dragging");
+						}
+					});
+
+					item.addEventListener("dragend", () => {
+						activeDragTaskId = null;
+						item.classList.remove("dragging");
+						cancelMonthShift();
+						clearCalendarHighlight();
+					});
+
 					item.addEventListener("click", (event) => {
 						// Don't open modal if clicking on action buttons
 						if ((event.target as HTMLElement).closest(".calendar-task-actions")) {
@@ -420,6 +527,49 @@ export async function renderTaskCalendar(): Promise<void> {
 						const task = tasks.find((t) => t.id === taskId);
 						if (task) {
 							renderTaskViewModal(task, onTaskUpdated);
+						}
+					});
+				});
+
+				const dayBodies = container.querySelectorAll<HTMLDivElement>(".calendar-day-body");
+				dayBodies.forEach((body) => {
+					body.addEventListener("dragover", (event: DragEvent) => {
+						event.preventDefault();
+						if (activeDragTaskId !== null && event.dataTransfer) {
+							event.dataTransfer.dropEffect = "move";
+						}
+					});
+
+					body.addEventListener("drop", async (event: DragEvent) => {
+						event.preventDefault();
+						const taskIdString = event.dataTransfer?.getData("text/plain");
+						const taskId = taskIdString ? parseInt(taskIdString, 10) : NaN;
+						if (isNaN(taskId)) {
+							return;
+						}
+
+						const targetCell = body.closest(".calendar-day-cell");
+						if (!targetCell || targetCell.classList.contains("out-of-bounds")) {
+							return;
+						}
+
+						const targetDate = targetCell.getAttribute("data-calendar-date");
+						if (!targetDate) {
+							return;
+						}
+
+						const task = tasks.find((t) => t.id === taskId);
+						if (!task || task.dueDate === targetDate) {
+							return;
+						}
+
+						try {
+							await updateTask({ ...task, dueDate: targetDate });
+							activeDragTaskId = null;
+							cancelMonthShift();
+							onTaskUpdated(targetDate);
+						} catch (err) {
+							alert("Failed to move task: " + (err instanceof Error ? err.message : String(err)));
 						}
 					});
 				});

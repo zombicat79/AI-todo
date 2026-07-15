@@ -20,4 +20,4 @@ export interface TaskPreload {
   dueDate?: string;
 }
 
-export type RenderFunction = () => Promise<void> | void;
+export type RenderFunction = (redirectToDate?: string) => Promise<void> | void;
