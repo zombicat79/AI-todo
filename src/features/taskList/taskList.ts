@@ -1,11 +1,8 @@
 import { appRoot, getTasksDisplayer } from "./../../constants";
 import { fetchTasks, updateTask } from "./../../services/task-service";
-import { Task, TaskPriority, TaskStatus } from "./../../models/tasks";
-import { renderEditTaskModal } from "../taskEdit/taskEditModal";
+import { Task } from "./../../models/tasks";
 import { hydrateDeleteBtns, hydrateCompletionBtns, hydrateEditBtns} from "./../../events/click-events";
 import { escapeHtml } from "./../../utils/helpers";
-
-import { renderFrontPage } from "./../../pages/home/home";
 
 export async function renderTaskList(): Promise<void> {
   if (!appRoot) {
@@ -20,9 +17,6 @@ export async function renderTaskList(): Promise<void> {
         <div class="row justify-content-center">
           <div class="col-12 col-lg-10">
             <div id="tasks-container"></div>
-            <div class="mt-4">
-              <button id="tasks-back-button" class="btn btn-outline-secondary">Back to front page</button>
-            </div>
           </div>
         </div>
       `;
@@ -70,10 +64,5 @@ export async function renderTaskList(): Promise<void> {
     if (container) {
       container.innerHTML = "<div class='alert alert-danger'>Failed to load tasks.</div>";
     }
-  }
-
-  const back = document.getElementById("tasks-back-button");
-  if (back) {
-    back.addEventListener("click", renderFrontPage);
   }
 }

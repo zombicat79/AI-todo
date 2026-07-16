@@ -1,7 +1,11 @@
 import { appRoot } from "./../../constants";
 import { createTask, NewTask } from "./../../services/task-service";
 import { TaskStatus, TaskPriority, RenderFunction, TaskPreload } from "./../../models/tasks";
+import * as viewSelector from "./../../components/viewSelector/viewSelector";
 import { renderTaskDisplay } from "./../../pages/home/taskDisplay";
+import { renderTaskCalendar } from "../taskCalendar/taskCalendar";
+import { renderTaskGrid } from "../taskGrid/taskGrid";
+import { renderTaskList } from "../taskList/taskList";
 
 export async function renderCreateTaskForm(onSuccesView: RenderFunction, preload?: TaskPreload): Promise<void> {
   if (!appRoot) {
@@ -70,6 +74,19 @@ export async function renderCreateTaskForm(onSuccesView: RenderFunction, preload
   const taskForm = document.getElementById("task-form") as HTMLFormElement | null;
   const backButton = document.getElementById("create-back-button");
 
+  function syncViewSelector(): void {
+    switch(true) {
+      case onSuccesView === renderTaskCalendar:
+        viewSelector.setActiveModeButton(viewSelector.CALENDAR_MODE_BUTTON_ID);
+        break;
+      case onSuccesView === renderTaskGrid:
+        viewSelector.setActiveModeButton(viewSelector.GRID_MODE_BUTTON_ID);
+        break;
+      default: // list view
+        viewSelector.setActiveModeButton(viewSelector.LIST_MODE_BUTTON_ID);
+    }
+  }
+
   if (taskForm) {
     const titleEl = document.getElementById("task-title") as HTMLInputElement | null;
     const descEl = document.getElementById("task-description") as HTMLTextAreaElement | null;
@@ -107,6 +124,7 @@ export async function renderCreateTaskForm(onSuccesView: RenderFunction, preload
         await createTask(payload);
         renderTaskDisplay(false);
         onSuccesView();
+        syncViewSelector();
       } catch (err) {
         // minimal error handling per instructions
         // show error to user
@@ -121,6 +139,7 @@ export async function renderCreateTaskForm(onSuccesView: RenderFunction, preload
     backButton.addEventListener("click", () => {
       renderTaskDisplay(false);
       onSuccesView();
+      syncViewSelector();
     });
   }
 }

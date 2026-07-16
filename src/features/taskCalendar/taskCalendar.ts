@@ -318,7 +318,6 @@ export async function renderTaskCalendar(redirectToDate?: string): Promise<void>
 							<div class="d-flex flex-wrap gap-2 align-items-center">
 								<button id="task-calendar-prev-month-button" class="btn btn-outline-secondary btn-sm">Previous</button>
 								<button id="task-calendar-next-month-button" class="btn btn-outline-secondary btn-sm">Next</button>
-								<button id="task-calendar-back-button" class="btn btn-outline-secondary btn-sm">Back</button>
 							</div>
 						</div>
 					</div>
@@ -680,10 +679,5 @@ export async function renderTaskCalendar(redirectToDate?: string): Promise<void>
 		if (container) {
 			container.innerHTML = "<div class='alert alert-danger'>Failed to load tasks.</div>";
 		}
-	}
-
-	const backButton = document.getElementById("task-calendar-back-button");
-	if (backButton) {
-		backButton.addEventListener("click", renderFrontPage);
 	}
 }

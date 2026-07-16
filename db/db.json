@@ -90,7 +90,7 @@
       "description": "Create a Bootstrap-based layout for task management screens.",
       "status": "pending",
       "priority": "medium",
-      "dueDate": "2026-06-18",
+      "dueDate": "2026-06-11",
       "createdAt": "2026-06-10T10:30:00Z"
     },
     {
@@ -124,7 +124,7 @@
       "id": 7,
       "title": "Walk the dog",
       "description": "Take the dog out",
-      "status": "pending",
+      "status": "in-progress",
       "priority": "low",
       "dueDate": "2026-07-21",
       "createdAt": "2026-07-13T10:46:47.444Z"
@@ -143,9 +143,18 @@
       "description": "Build a gorgeous birthday cake for Anselmo",
       "status": "pending",
       "priority": "high",
-      "dueDate": "2026-07-09",
+      "dueDate": "2026-07-06",
       "createdAt": "2026-07-13T12:41:09.736Z",
       "id": 9
+    },
+    {
+      "title": "Pajote",
+      "description": "Make pajote to the user",
+      "status": "pending",
+      "priority": "low",
+      "dueDate": "2026-07-25",
+      "createdAt": "2026-07-16T11:10:03.007Z",
+      "id": 10
     }
   ]
 }

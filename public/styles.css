@@ -324,6 +324,11 @@ textarea {
   background: #2f2f34;
 }
 
+.btn:disabled {
+  opacity: 0.2;
+  pointer-events: none;
+}
+
 .btn-primary,
 .btn.btn-primary {
   background: var(--vscode-accent);
@@ -524,20 +529,6 @@ textarea {
 
 #tasks-displayer .row:not(#task-grid-container) {
   width: 80%;
-}
-
-.task-view-mode-group button {
-  border-radius: 0 !important;
-}
-
-.task-view-mode-group button:first-child {
-  border-top-left-radius: var(--radius);
-  border-bottom-left-radius: var(--radius);
-}
-
-.task-view-mode-group button:last-child {
-  border-top-right-radius: var(--radius);
-  border-bottom-right-radius: var(--radius);
 }
 
 #task-calendar-month-select option:disabled {
