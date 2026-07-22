@@ -2,6 +2,7 @@ import { appRoot } from "./../../constants";
 import { renderTaskList } from "../../features/taskList/taskList";
 import { renderSidebar, initSidebar } from "./../../components/sidebar/sidebar";
 import * as viewSelector from "./../../components/viewSelector/viewSelector";
+import { renderFilterTool, initFilterTool } from "../../features/filterTool/filterTool";
 
 export function renderTaskDisplay(asDefault: boolean): void {
   if (!appRoot) {
@@ -17,8 +18,9 @@ export function renderTaskDisplay(asDefault: boolean): void {
           <p class="text-muted">Choose how to view your tasks</p>
         </div>
         ${viewSelector.renderViewSelector()}
-        <div id="tasks-displayer" class="row justify-content-center">
-          <div class="col-12 col-lg-10">
+        <div class="tasks-layout">
+          ${renderFilterTool()}
+          <div id="tasks-displayer" class="tasks-displayer">
             <div id="tasks-container"></div>
           </div>
         </div>
@@ -28,6 +30,7 @@ export function renderTaskDisplay(asDefault: boolean): void {
 
   initSidebar(appRoot);
   viewSelector.initViewSelector();
+  initFilterTool();
 
   if (asDefault) {
     viewSelector.setActiveModeButton(viewSelector.LIST_MODE_BUTTON_ID);

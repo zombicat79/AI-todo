@@ -6,6 +6,7 @@ import { escapeHtml } from "./../../utils/helpers";
 import { renderFrontPage } from "./../../pages/home/home";
 import { renderEditTaskModal } from "./../../features/taskEdit/taskEditModal";
 import { renderCreateTaskForm } from "./../taskForm/taskForm";
+import { applyFilters } from "../filterTool/filterTool";
 
 let documentDragOverHandler: ((event: DragEvent) => void) | null = null;
 
@@ -281,8 +282,9 @@ export async function renderTaskCalendar(redirectToDate?: string): Promise<void>
 	}
 
 	try {
-		const tasks = await fetchTasks();
-		const earliestDate = getEarliestTaskDate(tasks);
+		const allTasks = await fetchTasks();
+		const tasks = applyFilters(allTasks);
+		const earliestDate = getEarliestTaskDate(allTasks);
 		const tasksByDueDate = groupTasksByDueDate(tasks);
 
 		// Initialize to current month by default

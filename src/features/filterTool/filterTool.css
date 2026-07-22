@@ -1,0 +1,102 @@
+.filter-tool {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--vscode-surface);
+  border: 1px solid var(--vscode-border);
+  border-radius: var(--radius);
+  box-shadow: var(--vscode-shadow);
+  padding: var(--space-lg);
+}
+
+.filter-tool__header {
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--vscode-border);
+}
+
+.filter-tool__title {
+  margin: 0 0 var(--space-xs);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--vscode-text);
+}
+
+.filter-tool__subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--vscode-muted);
+}
+
+.filter-tool__section {
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+  border: none;
+}
+
+.filter-tool__section:last-child {
+  margin-bottom: 0;
+}
+
+.filter-tool__label {
+  display: block;
+  margin-bottom: var(--space-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--vscode-muted-strong);
+}
+
+.filter-tool__search {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--vscode-border);
+  border-radius: 6px;
+  background: var(--vscode-surface-alt);
+  color: var(--vscode-text);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.filter-tool__search::placeholder {
+  color: var(--vscode-muted);
+}
+
+.filter-tool__search:hover,
+.filter-tool__search:focus-visible {
+  outline: none;
+  border-color: var(--vscode-accent);
+  background: #2f2f34;
+}
+
+.filter-tool__checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.filter-tool__checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.55rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-tool__checkbox:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--vscode-border-soft);
+}
+
+.filter-tool__checkbox-input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--vscode-accent);
+  cursor: pointer;
+}
+
+.filter-tool__checkbox-label {
+  font-size: 0.9rem;
+  color: var(--vscode-text);
+}

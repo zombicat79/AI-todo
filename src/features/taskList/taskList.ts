@@ -3,6 +3,7 @@ import { fetchTasks, updateTask } from "./../../services/task-service";
 import { Task } from "./../../models/tasks";
 import { hydrateDeleteBtns, hydrateCompletionBtns, hydrateEditBtns} from "./../../events/click-events";
 import { escapeHtml } from "./../../utils/helpers";
+import { applyFilters } from "../filterTool/filterTool";
 
 export async function renderTaskList(): Promise<void> {
   if (!appRoot) {
@@ -24,15 +25,16 @@ export async function renderTaskList(): Promise<void> {
 
   const container = document.getElementById("tasks-container");
   try {
-    const tasks: Task[] = await fetchTasks();
+    const allTasks: Task[] = await fetchTasks();
+    const tasks = applyFilters(allTasks);
     if (container) {
       if (tasks.length === 0) {
-        container.innerHTML = "<div class='alert alert-info'>No tasks found.</div>";
+        container.innerHTML = `<div class='alert alert-info'>${allTasks.length === 0 ? "No tasks found." : "No tasks match the current filters."}</div>`;
       } else {
         container.innerHTML = tasks
           .map(
             (t) => `
-            <div class="card mb-3 ${t.status === 'completed' ? 'task-completed' : ''}" id="task-${t.id}">
+            <div class="card mb-3 ${t.status === 'completed' ? 'task-completed' : ''} ${t.status === 'in-progress' ? 'task-progress' : ''}" id="task-${t.id}">
               <div class="card-body">
                 <div class="d-flex justify-content-between align-items-start mb-2">
                   <div class="flex-grow-1">
@@ -40,7 +42,7 @@ export async function renderTaskList(): Promise<void> {
                     <small class="text-muted">${escapeHtml(t.status)}</small>
                   </div>
                   <div class="d-flex gap-2 align-items-center">
-                    <button class="btn btn-sm btn-success mark-complete-btn" data-task-id="${t.id}" title="Mark task as completed">✓ Mark as done</button>
+                    <button class="btn btn-sm ${t.status === 'completed' ? 'btn-success' : 'btn-outline-success'} mark-complete-btn" data-task-id="${t.id}" title="Mark task as completed">${t.status === 'completed' ? '✓ Task completed' : 'Mark as done'}</button>
                     <button class="btn btn-sm btn-outline-primary edit-task-btn" data-task-id="${t.id}" title="Edit task">✏️</button>
                     <button class="btn btn-sm btn-outline-danger delete-task-btn" data-task-id="${t.id}" title="Delete task">🗑️</button>
                   </div>

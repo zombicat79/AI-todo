@@ -37,6 +37,27 @@ export function renderViewSelector(): string {
   `;
 }
 
+export function rerenderActiveView(): void {
+  const activeButton = document.querySelector(".view-selector-btn.btn-primary") as HTMLElement | null;
+  if (!activeButton) {
+    return;
+  }
+
+  if (activeButton.id === LIST_MODE_BUTTON_ID) {
+    void renderTaskList();
+    return;
+  }
+
+  if (activeButton.id === GRID_MODE_BUTTON_ID) {
+    void renderTaskGrid();
+    return;
+  }
+
+  if (activeButton.id === CALENDAR_MODE_BUTTON_ID) {
+    void renderTaskCalendar();
+  }
+}
+
 export function initViewSelector(): void {
   const listButton = document.getElementById(LIST_MODE_BUTTON_ID);
   const gridButton = document.getElementById(GRID_MODE_BUTTON_ID);

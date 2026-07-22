@@ -3,6 +3,7 @@ import { fetchTasks, updateTask } from "./../../services/task-service";
 import { hydrateDeleteBtns, hydrateEditBtns} from "./../../events/click-events";
 import { Task, TaskStatus } from "./../../models/tasks";
 import { escapeHtml } from "./../../utils/helpers";
+import { applyFilters } from "../filterTool/filterTool";
 
 import { renderFrontPage } from "./../../pages/home/home";
 
@@ -20,7 +21,7 @@ const columnConfigs: ColumnConfig[] = [
 
 function renderTaskCard(task: Task): string {
 	return `
-		<div class="border rounded p-3 mb-3 bg-white shadow-sm task-grid-item ${task.status === 'completed' ? 'task-completed' : ''}" draggable="true" data-task-id="${task.id}">
+		<div class="border rounded p-3 mb-3 bg-white shadow-sm task-grid-item ${task.status === 'completed' ? 'task-completed' : ''} ${task.status === 'in-progress' ? 'task-progress' : ''}" draggable="true" data-task-id="${task.id}">
 			<h3 class="h6 mb-1">${escapeHtml(task.title)}</h3>
 			<p class="small text-secondary mb-0">${escapeHtml(task.description)}</p>
 			<div class="d-flex mt-2 gap-2 align-items-center">
@@ -82,7 +83,8 @@ export async function renderTaskGrid(): Promise<void> {
 	let tasks: Task[] = [];
 
 	try {
-		tasks = await fetchTasks();
+		const allTasks = await fetchTasks();
+		tasks = applyFilters(allTasks);
 		const groupedTasks = groupTasksByStatus(tasks);
 
 		if (container) {
