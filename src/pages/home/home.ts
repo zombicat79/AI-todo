@@ -9,7 +9,7 @@ export function renderFrontPage(): void {
 
   appRoot.innerHTML = `
     <div class="text-center mb-4">
-      <h1 class="display-6">AI Todo Demo</h1>
+      <h1 class="display-6">Personal Task Manager</h1>
       <p class="text-muted">Manage your tasks with a simple front-page choice.</p>
     </div>
     <div class="row justify-content-center">
@@ -17,7 +17,7 @@ export function renderFrontPage(): void {
         <div class="card shadow-sm">
           <div class="card-body">
             <h2 class="h5 mb-3">Get started</h2>
-            <p>Select whether you want to create a new task or inspect the current task list.</p>
+            <p>Select whether you want to create a new task or inspect your existing tasks.</p>
             <div class="d-grid gap-3 mt-4">
               <button id="create-task-button" class="btn btn-primary btn-lg">Create new task</button>
               <button id="view-tasks-button" class="btn btn-outline-primary btn-lg">View current tasks</button>

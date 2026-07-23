@@ -112,8 +112,17 @@ textarea {
   gap: var(--space-sm) !important;
 }
 
+.gap-4 {
+  gap: var(--space-lg) !important;
+}
+
 .d-flex {
   display: flex !important;
+}
+
+.flex-column {
+  flex-direction: column;
+  align-items: center;
 }
 
 .flex-grow-1 {
@@ -545,6 +554,15 @@ textarea {
   padding-top: var(--space-lg);
 }
 
+.tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
 .tasks-layout {
   display: flex;
   align-items: flex-start;
@@ -553,7 +571,6 @@ textarea {
   max-width: 2000px;
   margin: 0 auto;
 }
-
 .tasks-displayer {
   flex: 1;
   min-width: 0;

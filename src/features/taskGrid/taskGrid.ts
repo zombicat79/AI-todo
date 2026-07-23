@@ -4,6 +4,7 @@ import { hydrateDeleteBtns, hydrateEditBtns} from "./../../events/click-events";
 import { Task, TaskStatus } from "./../../models/tasks";
 import { escapeHtml } from "./../../utils/helpers";
 import { applyFilters } from "../filterTool/filterTool";
+import { applySorting } from "../sortTool/sortTool";
 
 import { renderFrontPage } from "./../../pages/home/home";
 
@@ -84,7 +85,7 @@ export async function renderTaskGrid(): Promise<void> {
 
 	try {
 		const allTasks = await fetchTasks();
-		tasks = applyFilters(allTasks);
+		tasks = applySorting(applyFilters(allTasks));
 		const groupedTasks = groupTasksByStatus(tasks);
 
 		if (container) {

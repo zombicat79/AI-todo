@@ -4,6 +4,7 @@ import { Task } from "./../../models/tasks";
 import { hydrateDeleteBtns, hydrateCompletionBtns, hydrateEditBtns} from "./../../events/click-events";
 import { escapeHtml } from "./../../utils/helpers";
 import { applyFilters } from "../filterTool/filterTool";
+import { applySorting } from "../sortTool/sortTool";
 
 export async function renderTaskList(): Promise<void> {
   if (!appRoot) {
@@ -26,7 +27,7 @@ export async function renderTaskList(): Promise<void> {
   const container = document.getElementById("tasks-container");
   try {
     const allTasks: Task[] = await fetchTasks();
-    const tasks = applyFilters(allTasks);
+    const tasks = applySorting(applyFilters(allTasks));
     if (container) {
       if (tasks.length === 0) {
         container.innerHTML = `<div class='alert alert-info'>${allTasks.length === 0 ? "No tasks found." : "No tasks match the current filters."}</div>`;

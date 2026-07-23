@@ -7,6 +7,7 @@ import { renderFrontPage } from "./../../pages/home/home";
 import { renderEditTaskModal } from "./../../features/taskEdit/taskEditModal";
 import { renderCreateTaskForm } from "./../taskForm/taskForm";
 import { applyFilters } from "../filterTool/filterTool";
+import { applySorting } from "../sortTool/sortTool";
 
 let documentDragOverHandler: ((event: DragEvent) => void) | null = null;
 
@@ -283,7 +284,7 @@ export async function renderTaskCalendar(redirectToDate?: string): Promise<void>
 
 	try {
 		const allTasks = await fetchTasks();
-		const tasks = applyFilters(allTasks);
+		const tasks = applySorting(applyFilters(allTasks));
 		const earliestDate = getEarliestTaskDate(allTasks);
 		const tasksByDueDate = groupTasksByDueDate(tasks);
 

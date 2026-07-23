@@ -1,5 +1,8 @@
 import "./sidebar.css";
 import { renderFrontPage } from "../../pages/home/home";
+import { toggleFilterTool } from "../../features/filterTool/filterTool";
+import { toggleViewSelector } from "../viewSelector/viewSelector";
+import { toggleSortTool } from "../../features/sortTool/sortTool";
 
 export type SidebarPosition = "left" | "right";
 
@@ -42,10 +45,13 @@ export function renderSidebar(position: SidebarPosition): string {
               <span id="tasks-back-button" class="sidebar__link">&larr; Back to front page</span>
             </li>
             <li class="sidebar__item">
-              <span class="sidebar__link sidebar__link--active">Task views</span>
+              <span id="sidebar-task-views-button" class="sidebar__link sidebar__link--active">Task views</span>
             </li>
             <li class="sidebar__item">
-              <span class="sidebar__link">Filters</span>
+              <span id="sidebar-filters-button" class="sidebar__link">Filters</span>
+            </li>
+            <li class="sidebar__item">
+              <span id="sidebar-sort-button" class="sidebar__link">Sort</span>
             </li>
           </ul>
         </nav>
@@ -121,5 +127,29 @@ export function initSidebar(root: ParentNode = document): void {
   const back = document.getElementById("tasks-back-button");
   if (back) {
     back.addEventListener("click", renderFrontPage);
+  }
+
+  const filtersButton = document.getElementById("sidebar-filters-button");
+  if (filtersButton) {
+    filtersButton.addEventListener("click", () => {
+      filtersButton.classList.toggle("sidebar__link--active");
+      toggleFilterTool();
+    });
+  }
+
+  const taskViewsButton = document.getElementById("sidebar-task-views-button");
+  if (taskViewsButton) {
+    taskViewsButton.addEventListener("click", () => {
+      taskViewsButton.classList.toggle("sidebar__link--active");
+      toggleViewSelector();
+    });
+  }
+
+  const sortButton = document.getElementById("sidebar-sort-button");
+  if (sortButton) {
+    sortButton.addEventListener("click", () => {
+      sortButton.classList.toggle("sidebar__link--active");
+      toggleSortTool();
+    });
   }
 }

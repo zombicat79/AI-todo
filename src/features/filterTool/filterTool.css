@@ -6,6 +6,35 @@
   border-radius: var(--radius);
   box-shadow: var(--vscode-shadow);
   padding: var(--space-lg);
+
+  /* Hidden by default — toggled by the sidebar Filters button */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-8px);
+  pointer-events: none;
+  /* Collapse width so it doesn't take up layout space when hidden */
+  width: 0;
+  padding: 0;
+  border-width: 0;
+  overflow: hidden;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease,
+    transform 0.25s ease,
+    width 0.25s ease,
+    padding 0.25s ease,
+    border-width 0.25s ease;
+}
+
+.filter-tool--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  pointer-events: auto;
+  width: 240px;
+  padding: var(--space-lg);
+  border-width: 1px;
+  overflow: visible;
 }
 
 .filter-tool__header {
