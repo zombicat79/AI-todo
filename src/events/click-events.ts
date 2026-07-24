@@ -1,6 +1,7 @@
 import { Task } from "./../models/tasks";
 import { updateTask, deleteTask } from "./../services/task-service";
-import { renderTaskList, renderEditTaskModal } from "./../features/taskList/taskList";
+import { renderTaskList } from "./../features/taskList/taskList";
+import { renderEditTaskModal } from "./../features/taskEdit/taskEditModal";
 import { renderTaskGrid } from "./../features/taskGrid/taskGrid";
 
 export function hydrateDeleteBtns(container: HTMLElement) {
@@ -67,7 +68,7 @@ export function hydrateEditBtns(container: HTMLElement, tasks: Task[]) {
 
         const task = tasks.find((item) => item.id === taskId);
         if (task) {
-            renderEditTaskModal(task);
+            renderEditTaskModal(task, renderTaskList);
         }
         });
     });

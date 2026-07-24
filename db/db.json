@@ -90,17 +90,71 @@
       "description": "Create a Bootstrap-based layout for task management screens.",
       "status": "pending",
       "priority": "medium",
-      "dueDate": "2026-06-17",
+      "dueDate": "2026-06-11",
       "createdAt": "2026-06-10T10:30:00Z"
     },
     {
       "id": 3,
       "title": "Implement API client",
       "description": "Build the task CRUD client to connect with json-server.",
+      "status": "in-progress",
+      "priority": "high",
+      "dueDate": "2026-08-13",
+      "createdAt": "2026-06-10T11:00:00Z"
+    },
+    {
+      "title": "Flush the toilet",
+      "description": "I must flush the toilet so pee goes away",
+      "status": "in-progress",
+      "priority": "low",
+      "dueDate": "2026-06-15",
+      "createdAt": "2026-07-09T12:28:20.576Z",
+      "id": 4
+    },
+    {
+      "title": "Multitask",
+      "description": "Stack multiple tasks on top of each other",
+      "status": "pending",
+      "priority": "low",
+      "dueDate": "2026-06-15",
+      "createdAt": "2026-07-10T10:38:38.938Z",
+      "id": 6
+    },
+    {
+      "id": 7,
+      "title": "Walk the dog",
+      "description": "Take the dog out",
+      "status": "in-progress",
+      "priority": "low",
+      "dueDate": "2026-07-21",
+      "createdAt": "2026-07-13T10:46:47.444Z"
+    },
+    {
+      "title": "Homework",
+      "description": "Do my Russian homework",
       "status": "pending",
       "priority": "high",
-      "dueDate": "2026-06-18",
-      "createdAt": "2026-06-10T11:00:00Z"
+      "dueDate": "2026-09-16",
+      "createdAt": "2026-07-13T12:39:14.364Z",
+      "id": 8
+    },
+    {
+      "title": "Make cake",
+      "description": "Build a gorgeous birthday cake for Anselmo",
+      "status": "pending",
+      "priority": "high",
+      "dueDate": "2026-07-06",
+      "createdAt": "2026-07-13T12:41:09.736Z",
+      "id": 9
+    },
+    {
+      "title": "Pajote",
+      "description": "Make pajote to the user",
+      "status": "pending",
+      "priority": "low",
+      "dueDate": "2026-07-25",
+      "createdAt": "2026-07-16T11:10:03.007Z",
+      "id": 10
     }
   ]
 }

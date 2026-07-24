@@ -11,3 +11,13 @@ export interface Task {
   dueDate: string;
   createdAt: string;
 }
+
+export interface TaskPreload {
+  title?: string;
+  description?: string;
+  status?: TaskStatus;
+  priority?: TaskPriority;
+  dueDate?: string;
+}
+
+export type RenderFunction = (redirectToDate?: string) => Promise<void> | void;

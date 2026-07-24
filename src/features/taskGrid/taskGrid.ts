@@ -73,9 +73,6 @@ export async function renderTaskGrid(): Promise<void> {
 			<div class="row justify-content-center">
 				<div class="col-12 col-lg-10">
 					<div id="task-grid-container" class="row g-3"></div>
-					<div class="mt-4">
-						<button id="task-grid-back-button" class="btn btn-outline-secondary">Back to front page</button>
-					</div>
 				</div>
 			</div>
 		`;
@@ -148,9 +145,4 @@ export async function renderTaskGrid(): Promise<void> {
 			}
 		});
 	});
-
-	const backButton = document.getElementById("task-grid-back-button");
-	if (backButton) {
-		backButton.addEventListener("click", renderFrontPage);
-	}
 }

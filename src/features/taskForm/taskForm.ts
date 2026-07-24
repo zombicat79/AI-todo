@@ -1,11 +1,13 @@
 import { appRoot } from "./../../constants";
 import { createTask, NewTask } from "./../../services/task-service";
-import { TaskStatus, TaskPriority } from "./../../models/tasks";
+import { TaskStatus, TaskPriority, RenderFunction, TaskPreload } from "./../../models/tasks";
+import * as viewSelector from "./../../components/viewSelector/viewSelector";
+import { renderTaskDisplay } from "./../../pages/home/taskDisplay";
+import { renderTaskCalendar } from "../taskCalendar/taskCalendar";
+import { renderTaskGrid } from "../taskGrid/taskGrid";
+import { renderTaskList } from "../taskList/taskList";
 
-import { renderFrontPage } from "./../../pages/home/home";
-import { renderTaskList } from "./../taskList/taskList";
-
-export async function renderCreateTaskForm(): Promise<void> {
+export async function renderCreateTaskForm(onSuccesView: RenderFunction, preload?: TaskPreload): Promise<void> {
   if (!appRoot) {
     throw new Error("App root not found");
   }
@@ -26,16 +28,16 @@ export async function renderCreateTaskForm(): Promise<void> {
             <form id="task-form" class="mb-3">
               <div class="mb-3">
                 <label for="task-title" class="form-label">Title</label>
-                <input type="text" id="task-title" class="form-control" required />
+                <input type="text" id="task-title" class="form-control" data-preload-key="title" required />
               </div>
               <div class="mb-3">
                 <label for="task-description" class="form-label">Description</label>
-                <textarea id="task-description" class="form-control" rows="3"></textarea>
+                <textarea id="task-description" class="form-control" data-preload-key="description" rows="3"></textarea>
               </div>
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
                   <label for="task-status" class="form-label">Status</label>
-                  <select id="task-status" class="form-select" required>
+                  <select id="task-status" class="form-select" data-preload-key="status" required>
                     <option value="pending">Pending</option>
                     <option value="in-progress">In Progress</option>
                     <option value="completed">Completed</option>
@@ -43,7 +45,7 @@ export async function renderCreateTaskForm(): Promise<void> {
                 </div>
                 <div class="col-md-6">
                   <label for="task-priority" class="form-label">Priority</label>
-                  <select id="task-priority" class="form-select" required>
+                  <select id="task-priority" class="form-select" data-preload-key="priority" required>
                     <option value="low">Low</option>
                     <option value="medium">Medium</option>
                     <option value="high">High</option>
@@ -52,7 +54,7 @@ export async function renderCreateTaskForm(): Promise<void> {
               </div>
               <div class="mb-3">
                 <label for="task-due-date" class="form-label">Due date</label>
-                <input type="date" id="task-due-date" class="form-control" required />
+                <input type="date" id="task-due-date" class="form-control" data-preload-key="dueDate" required />
               </div>
               <div class="mb-3">
                 <label for="task-created-at" class="form-label">Created at</label>
@@ -61,7 +63,7 @@ export async function renderCreateTaskForm(): Promise<void> {
               <button type="submit" class="btn btn-primary">Save task</button>
             </form>
             <div class="mt-4">
-              <button id="create-back-button" class="btn btn-outline-secondary">Back to front page</button>
+              <button id="create-back-button" class="btn btn-outline-secondary">Cancel</button>
             </div>
           </div>
         </div>
@@ -72,15 +74,43 @@ export async function renderCreateTaskForm(): Promise<void> {
   const taskForm = document.getElementById("task-form") as HTMLFormElement | null;
   const backButton = document.getElementById("create-back-button");
 
+  function syncViewSelector(): void {
+    switch(true) {
+      case onSuccesView === renderTaskCalendar:
+        viewSelector.setActiveModeButton(viewSelector.CALENDAR_MODE_BUTTON_ID);
+        break;
+      case onSuccesView === renderTaskGrid:
+        viewSelector.setActiveModeButton(viewSelector.GRID_MODE_BUTTON_ID);
+        break;
+      default: // list view
+        viewSelector.setActiveModeButton(viewSelector.LIST_MODE_BUTTON_ID);
+    }
+  }
+
   if (taskForm) {
+    const titleEl = document.getElementById("task-title") as HTMLInputElement | null;
+    const descEl = document.getElementById("task-description") as HTMLTextAreaElement | null;
+    const statusEl = document.getElementById("task-status") as HTMLSelectElement | null;
+    const priorityEl = document.getElementById("task-priority") as HTMLSelectElement | null;
+    const dueDateEl = document.getElementById("task-due-date") as HTMLInputElement | null;
+
+    if (preload) {
+      const formFields = Array.from([titleEl, descEl, statusEl, priorityEl, dueDateEl]);
+      for (const field of formFields) {
+        if (field) {
+          const expectedData = field.getAttribute("data-preload-key") as keyof TaskPreload | null;
+          if (expectedData) {
+            const preloadValue = preload[expectedData];
+            if (typeof preloadValue !== "undefined") {
+              field.value = String(preloadValue);
+            }
+          }
+        }
+      }
+    }
+
     taskForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-
-      const titleEl = document.getElementById("task-title") as HTMLInputElement | null;
-      const descEl = document.getElementById("task-description") as HTMLTextAreaElement | null;
-      const statusEl = document.getElementById("task-status") as HTMLSelectElement | null;
-      const priorityEl = document.getElementById("task-priority") as HTMLSelectElement | null;
-      const dueDateEl = document.getElementById("task-due-date") as HTMLInputElement | null;
 
       const payload: NewTask = {
         title: titleEl ? titleEl.value.trim() : "",
@@ -92,7 +122,9 @@ export async function renderCreateTaskForm(): Promise<void> {
 
       try {
         await createTask(payload);
-        await renderTaskList();
+        renderTaskDisplay(false);
+        onSuccesView();
+        syncViewSelector();
       } catch (err) {
         // minimal error handling per instructions
         // show error to user
@@ -104,6 +136,10 @@ export async function renderCreateTaskForm(): Promise<void> {
   }
 
   if (backButton) {
-    backButton.addEventListener("click", renderFrontPage);
+    backButton.addEventListener("click", () => {
+      renderTaskDisplay(false);
+      onSuccesView();
+      syncViewSelector();
+    });
   }
 }

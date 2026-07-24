@@ -32,10 +32,14 @@ export function renderFrontPage(): void {
   const viewButton = document.getElementById("view-tasks-button");
 
   if (createButton) {
-    createButton.addEventListener("click", renderCreateTaskForm);
+    createButton.addEventListener("click", () => {
+      renderCreateTaskForm(renderFrontPage);
+    });
   }
 
   if (viewButton) {
-    viewButton.addEventListener("click", renderTaskDisplay);
+    viewButton.addEventListener("click", () => {
+      renderTaskDisplay(true);
+    });
   }
 }
