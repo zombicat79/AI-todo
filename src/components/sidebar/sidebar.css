@@ -11,7 +11,7 @@
 }
 
 .sidebar {
-  position: relative;
+  position: absolute;
   flex-shrink: 0;
   z-index: 100;
 }

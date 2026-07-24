@@ -12,6 +12,7 @@
   --vscode-accent: #0a84ff;
   --vscode-accent-soft: #1573ff;
   --vscode-success: #4caf50;
+  --vscode-success-outline: #173718;
   --vscode-danger: #f14c4c;
   --vscode-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --radius: 10px;
@@ -371,6 +372,23 @@ textarea {
   color: #fff;
 }
 
+.btn-success:hover,
+.btn.btn-success:hover {
+  pointer-events: none;
+}
+
+.btn-outline-success,
+.btn.btn-outline-success {
+  background: transparent;
+  border-color: var(--vscode-success);
+  color: var(--vscode-success);
+}
+
+.btn-outline-success:hover,
+.btn.btn-outline-success:hover {
+  background: var(--vscode-success-outline);
+}
+
 .btn-outline-danger,
 .btn.btn-outline-danger {
   background: transparent;
@@ -527,8 +545,32 @@ textarea {
   padding-top: var(--space-lg);
 }
 
+.tasks-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: 2000px;
+  margin: 0 auto;
+}
+
+.tasks-displayer {
+  flex: 1;
+  min-width: 0;
+}
+
 #tasks-displayer .row:not(#task-grid-container) {
-  width: 80%;
+  width: 100%;
+}
+
+@media (max-width: 991px) {
+  .tasks-layout {
+    flex-direction: column;
+  }
+
+  .filter-tool {
+    width: 100%;
+  }
 }
 
 #task-calendar-month-select option:disabled {
@@ -643,7 +685,7 @@ textarea {
   grid-template-columns: repeat(7, 1fr);
   gap: 3px;
   margin: 0 auto;
-  width: 80vw;
+  width: 100%;
 }
 
 #task-calendar-grid .calendar-day-cell {

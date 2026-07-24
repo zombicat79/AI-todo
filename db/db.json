@@ -90,7 +90,7 @@
       "description": "Create a Bootstrap-based layout for task management screens.",
       "status": "pending",
       "priority": "medium",
-      "dueDate": "2026-06-11",
+      "dueDate": "2026-06-12",
       "createdAt": "2026-06-10T10:30:00Z"
     },
     {
@@ -124,24 +124,24 @@
       "id": 7,
       "title": "Walk the dog",
       "description": "Take the dog out",
-      "status": "in-progress",
+      "status": "pending",
       "priority": "low",
       "dueDate": "2026-07-21",
       "createdAt": "2026-07-13T10:46:47.444Z"
     },
     {
+      "id": 8,
       "title": "Homework",
       "description": "Do my Russian homework",
-      "status": "pending",
+      "status": "in-progress",
       "priority": "high",
       "dueDate": "2026-09-16",
-      "createdAt": "2026-07-13T12:39:14.364Z",
-      "id": 8
+      "createdAt": "2026-07-13T12:39:14.364Z"
     },
     {
       "title": "Make cake",
       "description": "Build a gorgeous birthday cake for Anselmo",
-      "status": "pending",
+      "status": "completed",
       "priority": "high",
       "dueDate": "2026-07-06",
       "createdAt": "2026-07-13T12:41:09.736Z",
