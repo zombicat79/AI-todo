@@ -10,7 +10,7 @@ export function renderFrontPage(): void {
   appRoot.innerHTML = `
     <div class="text-center mb-4">
       <h1 class="display-6">Personal Task Manager</h1>
-      <p class="text-muted">Manage your tasks with a simple front-page choice.</p>
+      <p class="text-muted">Manage your tasks in a simple and efficient way.</p>
     </div>
     <div class="row justify-content-center">
       <div class="col-12 col-md-8">

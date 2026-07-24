@@ -1,83 +1,117 @@
-# Framework-Agnostic Web App Quickstart
+# AI Todo — Personal Task Manager
 
-This repository is a small, framework-agnostic starter for building modern web applications with TypeScript and Webpack.
+A lightweight browser-based task manager built with TypeScript and Webpack.
 
-## What this project includes
+## Introduction
 
-- TypeScript compilation with `ts-loader`
-- Webpack development and production configurations
-- CSS support via `style-loader` / `css-loader` and extraction for production
-- Static asset bundling for images and icons
-- HTML template generation with `html-webpack-plugin`
-- Built-in development server with HMR and live reload
-- Basic test runner via Jest and `ts-jest`
-- Linting with ESLint and TypeScript type-checking with `tsc --noEmit`
-- Optional local mock API support via `json-server`
+AI Todo is a personal task management application that lets you create, organise, and track your tasks across multiple views. It was conceived as a small training project to explore AI-assisted software development workflows. The repository owner and author (**David Castejon Ferrer**) drove the engineering decisions and architecture, while AI agents (Kiro / GitHub Copilot) acted as code assistants throughout the implementation.
 
-## Intended scope
+---
 
-This boilerplate is intended for quickstarting a front-end project without imposing a UI framework.
-It is a good fit for prototypes, small single-page apps, static landing pages, or any project where you want a clean TypeScript + Webpack foundation before adding framework-specific libraries.
+## Getting started locally
 
-It does not include React, Vue, Angular, or any opinionated front-end framework, so you can add your own stack on top of it.
+### Prerequisites
 
-## How to use it
+- [Node.js](https://nodejs.org/) v18 or later
+- npm v9 or later
 
-1. Install dependencies:
+### Installation
 
 ```bash
+git clone https://github.com/<your-username>/AI-todo.git
+cd AI-todo
 npm install
 ```
 
-2. Create a local `.env` file if required by your workflow.
-   The current project uses `WEBPACK_ENV` in the build scripts, but the scripts also set it directly when run via npm.
+### Run the mock API
 
-3. Run the development server:
+The app relies on a local JSON-based REST API powered by [json-server](https://github.com/typicode/json-server).  
+Start it in a dedicated terminal before launching the dev server:
+
+```bash
+npm run mock:db
+```
+
+This serves the task data from `db/db.json` on **http://localhost:3001**.
+
+### Start the development server
 
 ```bash
 npm run dev
 ```
 
-4. Build a production bundle:
+Open **http://localhost:8080** (or the port shown in the terminal) in your browser.
+
+### Build for production
 
 ```bash
 npm run build
 ```
 
-5. Run tests:
+The optimised bundle is written to the `dist/` folder.
 
-```bash
-npm test
-```
+---
 
-6. Run lint/type-check:
+## Features
 
-```bash
-npm run lint
-```
+### Task creation
+Create tasks from the home page or directly from a calendar day cell. Each task carries a title, description, status (`pending` / `in-progress` / `completed`), priority level (`low` / `medium` / `high`), and a due date.
 
-## Notes
+### Task editing
+Edit any existing task through an inline modal. All fields are editable except the original creation timestamp.
 
-- `npm run dev` starts the Webpack Dev Server on port `3000`.
-- `npm run build` runs tests first and then bundles the app for production.
-- `npm run mock:db` starts a JSON server using `db/db.json` on port `3001`.
+### Task deletion
+Delete individual tasks from the list, grid, or calendar views.
 
-This project is best used as a general-purpose quickstart template for browser-based TypeScript apps, and can be extended with any UI framework or runtime tooling you choose.
+### Three display views
+Switch between three ways to visualise your task list using the view selector in the sidebar:
 
-## Next steps: add React
+- **List view** — a compact vertical list of all tasks.
+- **Grid view** — a card-based grid layout for a broader overview.
+- **Calendar view** — a monthly calendar that groups tasks by due date. You can click a day to create a task pre-filled with that date, and drag tasks between days (including across months) to reschedule them.
 
-If you want to use React with this boilerplate, the general steps are:
+### Filtering
+The filter panel (accessible from the sidebar) lets you narrow down the task list by:
 
-1. Install React dependencies:
+- **Free-text search** — matches against task title and description.
+- **Status** — show only tasks with one or more specific statuses.
+- **Priority** — show only tasks with one or more specific priority levels.
 
-```bash
-npm install react react-dom
-npm install --save-dev @types/react @types/react-dom babel-loader @babel/core @babel/preset-env @babel/preset-react @babel/preset-typescript
-```
+Filters apply instantly across all views.
 
-2. Add a `babel.config.js` file with React and TypeScript presets.
-3. Update webpack to process `.tsx` files with `babel-loader` and/or `ts-loader`.
-4. Rename your entry file to `index.tsx` and add a minimal React root component.
-5. Adjust `tsconfig.json` to include `jsx: "react-jsx"`.
+### Sorting
+The sort panel lets you reorder tasks by:
 
-This keeps the core Webpack + TypeScript foundation while letting you layer React on top.
+- Status
+- Priority
+- Due date
+- Creation date
+
+Each criterion supports ascending and descending order, toggled with a single button.
+
+---
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Language | TypeScript |
+| Bundler | Webpack 5 |
+| Styling | Bootstrap 5 + custom CSS |
+| Mock API | json-server |
+| Testing | Jest |
+| Linting | ESLint + TypeScript ESLint |
+
+---
+
+## Available scripts
+
+| Script | Description |
+|---|---|
+| `npm run dev` | Start Webpack dev server with hot reload |
+| `npm run build` | Run tests then produce a production bundle |
+| `npm run mock:db` | Start the json-server mock API on port 3001 |
+| `npm test` | Run the Jest test suite |
+| `npm run test:watch` | Run Jest in watch mode |
+| `npm run lint` | Lint TypeScript files with ESLint and `tsc --noEmit` |
+| `npm run lint:fix` | Auto-fix ESLint issues |
