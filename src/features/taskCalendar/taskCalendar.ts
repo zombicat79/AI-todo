@@ -7,8 +7,12 @@ import { renderFrontPage } from "./../../pages/home/home";
 import { renderEditTaskModal } from "./../../features/taskEdit/taskEditModal";
 import { renderCreateTaskForm } from "./../taskForm/taskForm";
 import { applyFilters } from "../filterTool/filterTool";
+import { applySorting } from "../sortTool/sortTool";
 
 let documentDragOverHandler: ((event: DragEvent) => void) | null = null;
+
+// Store the currently displayed month to preserve it across re-renders (filters, sorting, etc.)
+let currentDisplayedMonth: Date | null = null;
 
 function closeTaskViewModal(): void {
 	const modalRoot = document.getElementById("task-view-modal-root");
@@ -283,14 +287,15 @@ export async function renderTaskCalendar(redirectToDate?: string): Promise<void>
 
 	try {
 		const allTasks = await fetchTasks();
-		const tasks = applyFilters(allTasks);
+		const tasks = applySorting(applyFilters(allTasks));
 		const earliestDate = getEarliestTaskDate(allTasks);
 		const tasksByDueDate = groupTasksByDueDate(tasks);
 
-		// Initialize to current month by default
-		let selectedDate = new Date();
-		selectedDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
-		selectedDate.setHours(0, 0, 0, 0);
+		// Determine the starting month:
+		// 1. If a redirectToDate is explicitly provided, navigate there.
+		// 2. Otherwise, preserve the month the user was viewing (currentDisplayedMonth).
+		// 3. Fall back to the current month if no previous state exists.
+		let selectedDate: Date;
 
 		if (redirectToDate) {
 			const candidateDate = new Date(redirectToDate);
@@ -299,8 +304,21 @@ export async function renderTaskCalendar(redirectToDate?: string): Promise<void>
 					new Date(candidateDate.getFullYear(), candidateDate.getMonth(), 1),
 					earliestDate
 				);
+			} else {
+				selectedDate = new Date();
+				selectedDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+				selectedDate.setHours(0, 0, 0, 0);
 			}
+		} else if (currentDisplayedMonth) {
+			selectedDate = clampSelectedDate(currentDisplayedMonth, earliestDate);
+		} else {
+			selectedDate = new Date();
+			selectedDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+			selectedDate.setHours(0, 0, 0, 0);
 		}
+
+		// Track the currently displayed month so it survives filter/sort re-renders
+		currentDisplayedMonth = new Date(selectedDate);
 
 		tasksDisplayer.innerHTML = `
 			<div class="row justify-content-center">
@@ -650,6 +668,7 @@ export async function renderTaskCalendar(redirectToDate?: string): Promise<void>
 		if (monthSelect) {
 			monthSelect.addEventListener("change", () => {
 				selectedDate = clampSelectedDate(new Date(selectedDate.getFullYear(), Number(monthSelect.value), 1), earliestDate);
+				currentDisplayedMonth = new Date(selectedDate);
 				renderCalendar();
 			});
 		}
@@ -657,6 +676,7 @@ export async function renderTaskCalendar(redirectToDate?: string): Promise<void>
 		if (yearSelect) {
 			yearSelect.addEventListener("change", () => {
 				selectedDate = clampSelectedDate(new Date(Number(yearSelect.value), selectedDate.getMonth(), 1), earliestDate);
+				currentDisplayedMonth = new Date(selectedDate);
 				renderCalendar();
 			});
 		}
@@ -664,6 +684,7 @@ export async function renderTaskCalendar(redirectToDate?: string): Promise<void>
 		if (prevMonthButton) {
 			prevMonthButton.addEventListener("click", () => {
 				selectedDate = shiftMonth(selectedDate, -1, earliestDate);
+				currentDisplayedMonth = new Date(selectedDate);
 				renderCalendar();
 			});
 		}
@@ -671,6 +692,7 @@ export async function renderTaskCalendar(redirectToDate?: string): Promise<void>
 		if (nextMonthButton) {
 			nextMonthButton.addEventListener("click", () => {
 				selectedDate = shiftMonth(selectedDate, 1, earliestDate);
+				currentDisplayedMonth = new Date(selectedDate);
 				renderCalendar();
 			});
 		}

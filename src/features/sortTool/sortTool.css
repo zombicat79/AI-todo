@@ -1,0 +1,48 @@
+.sort-tool-container {
+  /* Hidden by default — toggled by the sidebar Sort button */
+  opacity: 1;
+  visibility: visible;
+  max-height: 200px;
+  width: fit-content;
+  text-align: center;
+  overflow: hidden;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease,
+    max-height 0.25s ease;
+}
+
+.sort-tool-container--hidden {
+  opacity: 0;
+  visibility: hidden;
+  max-height: 0;
+  width: 0;
+  pointer-events: none;
+}
+
+.sort-tool-group {
+  display: inline-flex;
+  height: 50px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--vscode-border);
+}
+
+.sort-tool-group button {
+  border-radius: 0 !important;
+}
+
+.sort-tool-group button:first-child {
+  border-top-left-radius: var(--radius) !important;
+  border-bottom-left-radius: var(--radius) !important;
+}
+
+.sort-tool-group button:last-child {
+  border-top-right-radius: var(--radius) !important;
+  border-bottom-right-radius: var(--radius) !important;
+}
+
+.sort-tool__order-icon {
+  font-style: normal;
+  font-size: 0.9rem;
+}

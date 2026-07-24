@@ -3,6 +3,7 @@ import { renderTaskList } from "../../features/taskList/taskList";
 import { renderSidebar, initSidebar } from "./../../components/sidebar/sidebar";
 import * as viewSelector from "./../../components/viewSelector/viewSelector";
 import { renderFilterTool, initFilterTool } from "../../features/filterTool/filterTool";
+import { renderSortTool, initSortTool } from "../../features/sortTool/sortTool";
 
 export function renderTaskDisplay(asDefault: boolean): void {
   if (!appRoot) {
@@ -14,10 +15,12 @@ export function renderTaskDisplay(asDefault: boolean): void {
       ${renderSidebar("left")}
       <div class="task-display-content">
         <div class="text-center mb-4">
-          <h1 class="display-6">AI Todo Demo</h1>
-          <p class="text-muted">Choose how to view your tasks</p>
+          <h1 class="display-6">Personal Task Manager</h1>
         </div>
-        ${viewSelector.renderViewSelector()}
+        <div class="tools-row">
+          ${viewSelector.renderViewSelector()}
+          ${renderSortTool()}
+        </div>
         <div class="tasks-layout">
           ${renderFilterTool()}
           <div id="tasks-displayer" class="tasks-displayer">
@@ -30,6 +33,7 @@ export function renderTaskDisplay(asDefault: boolean): void {
 
   initSidebar(appRoot);
   viewSelector.initViewSelector();
+  initSortTool();
   initFilterTool();
 
   if (asDefault) {

@@ -76,15 +76,6 @@
   ],
   "tasks": [
     {
-      "id": 1,
-      "title": "Make polla",
-      "description": "Draft the implementation proposal for the new to-do app demo.",
-      "status": "completed",
-      "priority": "high",
-      "dueDate": "2026-06-15",
-      "createdAt": "2026-06-10T09:00:00Z"
-    },
-    {
       "id": 2,
       "title": "Destroy UI layout",
       "description": "Create a Bootstrap-based layout for task management screens.",
@@ -146,15 +137,6 @@
       "dueDate": "2026-07-06",
       "createdAt": "2026-07-13T12:41:09.736Z",
       "id": 9
-    },
-    {
-      "title": "Pajote",
-      "description": "Make pajote to the user",
-      "status": "pending",
-      "priority": "low",
-      "dueDate": "2026-07-25",
-      "createdAt": "2026-07-16T11:10:03.007Z",
-      "id": 10
     }
   ]
 }

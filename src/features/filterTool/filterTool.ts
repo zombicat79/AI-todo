@@ -86,10 +86,10 @@ function renderCheckboxGroup<T extends string>(
 
 export function renderFilterTool(): string {
   return `
-    <aside class="filter-tool" aria-label="Task filters">
+    <aside class="filter-tool" data-filter-tool aria-label="Task filters">
       <div class="filter-tool__header">
         <h2 class="filter-tool__title">Filters</h2>
-        <p class="filter-tool__subtitle">Narrow tasks in the current view</p>
+        <p class="filter-tool__subtitle">Narrow down your task search</p>
       </div>
 
       <div class="filter-tool__section">
@@ -118,6 +118,27 @@ export function renderFilterTool(): string {
       </fieldset>
     </aside>
   `;
+}
+
+export function showFilterTool(): void {
+  const filterTool = document.querySelector<HTMLElement>("[data-filter-tool]");
+  if (filterTool) {
+    filterTool.classList.add("filter-tool--visible");
+  }
+}
+
+export function hideFilterTool(): void {
+  const filterTool = document.querySelector<HTMLElement>("[data-filter-tool]");
+  if (filterTool) {
+    filterTool.classList.remove("filter-tool--visible");
+  }
+}
+
+export function toggleFilterTool(): void {
+  const filterTool = document.querySelector<HTMLElement>("[data-filter-tool]");
+  if (filterTool) {
+    filterTool.classList.toggle("filter-tool--visible");
+  }
 }
 
 function syncCheckboxGroup<T extends string>(

@@ -19,22 +19,28 @@ export function setActiveModeButton(activeButtonId: string): void {
 
 export function renderViewSelector(): string {
   return `
-    <div class="row justify-content-center mb-4">
-      <div class="col-12 col-lg-10 d-flex justify-content-center">
-        <div class="btn-group view-selector-group" role="group" aria-label="Task display modes">
-          <button id="${LIST_MODE_BUTTON_ID}" class="btn btn-outline-primary view-selector-btn" aria-pressed="false" title="List view">
-            <span class="me-2" aria-hidden="true">☰</span>List
-          </button>
-          <button id="${GRID_MODE_BUTTON_ID}" class="btn btn-outline-primary view-selector-btn" aria-pressed="false" title="Grid view">
-            <span class="me-2" aria-hidden="true">▦</span>Grid
-          </button>
-          <button id="${CALENDAR_MODE_BUTTON_ID}" class="btn btn-outline-primary view-selector-btn" aria-pressed="false" title="Calendar view">
-            <span class="me-2" aria-hidden="true">🗓</span>Calendar
-          </button>
-        </div>
+    <div class="view-selector-container" data-view-selector>
+      <p class="text-muted">Choose how to view your tasks</p>
+      <div class="btn-group view-selector-group" role="group" aria-label="Task display modes">
+        <button id="${LIST_MODE_BUTTON_ID}" class="btn btn-outline-primary view-selector-btn" aria-pressed="false" title="List view">
+          <span class="me-2" aria-hidden="true">☰</span>List
+        </button>
+        <button id="${GRID_MODE_BUTTON_ID}" class="btn btn-outline-primary view-selector-btn" aria-pressed="false" title="Grid view">
+          <span class="me-2" aria-hidden="true">▦</span>Grid
+        </button>
+        <button id="${CALENDAR_MODE_BUTTON_ID}" class="btn btn-outline-primary view-selector-btn" aria-pressed="false" title="Calendar view">
+          <span class="me-2" aria-hidden="true">🗓</span>Calendar
+        </button>
       </div>
     </div>
   `;
+}
+
+export function toggleViewSelector(): void {
+  const container = document.querySelector<HTMLElement>("[data-view-selector]");
+  if (container) {
+    container.classList.toggle("view-selector-container--hidden");
+  }
 }
 
 export function rerenderActiveView(): void {
